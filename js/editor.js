@@ -111,10 +111,13 @@
         '<button class="mini" data-photo="up" data-i="' + i + '">↑</button>' +
         '<button class="mini danger" data-photo="del" data-i="' + i + '">×</button></div>';
     }).join("");
-    var sel = document.getElementById("cover-select");
-    sel.innerHTML = state.photos.map(function (p, i) {
-      return '<option value="' + i + '"' + (Number(cfg.media.coverIndex) === i ? " selected" : "") + '>Photo ' + pad(i + 1) + '</option>';
-    }).join("");
+    var opts = function (active) {
+      return state.photos.map(function (p, i) {
+        return '<option value="' + i + '"' + (Number(active) === i ? " selected" : "") + '>Photo ' + pad(i + 1) + '</option>';
+      }).join("");
+    };
+    document.getElementById("cover-select").innerHTML = opts(cfg.media.coverIndex);
+    if (cfg.portrait) document.getElementById("portrait-select").innerHTML = opts(cfg.portrait.photoIndex);
     var withData = state.photos.filter(function (p) { return p._data || p.src; }).length;
     document.getElementById("photo-stat").textContent = state.photos.length + " 个槽位 · " + withData + " 张已有照片 · 自动压缩为 WebP，最长边 1600px";
   }
@@ -123,7 +126,9 @@
     else if (act === "ratio") state.photos[i].ratio = state.photos[i].ratio === "landscape" ? "portrait" : "landscape";
     else if (act === "del") {
       state.photos.splice(i, 1);
-      if (Number(cfg.media.coverIndex) >= state.photos.length) cfg.media.coverIndex = 0;
+      var last = Math.max(state.photos.length - 1, 0);
+      if (Number(cfg.media.coverIndex) > last) cfg.media.coverIndex = last;
+      if (cfg.portrait && Number(cfg.portrait.photoIndex) > last) cfg.portrait.photoIndex = last;
     } else if (act === "up" && i > 0) {
       var x = state.photos.splice(i, 1)[0]; state.photos.splice(i - 1, 0, x);
       cfg.media.coverIndex = Math.min(Number(cfg.media.coverIndex) || 0, Math.max(state.photos.length - 1, 0));
@@ -290,6 +295,7 @@
   document.addEventListener("input", onFormChange);
   document.addEventListener("change", onFormChange);
   document.getElementById("cover-select").addEventListener("change", function (e) { cfg.media.coverIndex = Number(e.target.value); renderPhotos(); schedule(); });
+  document.getElementById("portrait-select").addEventListener("change", function (e) { cfg.portrait = cfg.portrait || {}; cfg.portrait.photoIndex = Number(e.target.value); renderPhotos(); schedule(); });
 
   document.getElementById("file-photos").addEventListener("change", async function (e) {
     var files = Array.prototype.slice.call(e.target.files);

@@ -38,6 +38,9 @@
         <label><span>落款署名</span><input class="f" data-path="copy.signoff"></label>
         <label><span>英文署名</span><input class="f" data-path="copy.signoffEn"></label>
         <label><span>眉标英文</span><input class="f" data-path="copy.eyebrow"></label>
+        <label><span>页脚大字</span><input class="f" data-path="copy.footerBig"></label>
+        <label><span>首页角标</span><input class="f" data-path="hero.kicker"></label>
+        <label><span>首页竖排英文</span><input class="f" data-path="hero.vertical"></label>
       </div>
     </details>
 
@@ -61,10 +64,11 @@
         <span class="ed-hint" id="photo-stat">0 张 · 自动压缩为 WebP，最长边 1600px</span>
       </div>
       <div class="ed-select-row">
-        <label><span>主照（封面）</span><select id="cover-select"></select></label>
+        <label><span>首页大图（Hero）</span><select id="cover-select"></select></label>
+        <label><span>次幅大图（Portrait）</span><select id="portrait-select"></select></label>
       </div>
       <div id="photo-list" class="ed-photo-list"></div>
-      <p class="ed-note">拖动条目可调整顺序；第一张不一定是主照，主照由上方下拉框指定。未上传的槽位在请柬上显示为细线占位框。</p>
+      <p class="ed-note">拖动条目可调整顺序；首页与次幅大图分别由上方两个下拉框指定，其余照片进入画廊。未上传的槽位显示为细线占位框。</p>
     </details>
 
     <details><summary>04 &nbsp; 主题与模块 <span>Theme &amp; sections</span></summary>

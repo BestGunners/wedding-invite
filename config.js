@@ -24,7 +24,15 @@ window.INVITE_CONFIG = {
     closing: "敬备喜筵，恭候光临",
     closingEn: "With love and anticipation",
     signoff: "傅滔滔 · 何梦丹 敬邀",
-    signoffEn: "Fu Taotao & He Mengdan"
+    signoffEn: "Fu Taotao & He Mengdan",
+    footerBig: "Thank you"
+  },
+  hero: {
+    kicker: "01 — MMXXVII",
+    vertical: "Wedding invitation · MMXXVII"
+  },
+  portrait: {
+    photoIndex: 1
   },
   wedding: {
     date: "2027年2月9日",

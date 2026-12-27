@@ -48,7 +48,7 @@ select.f { appearance: none; cursor: pointer; }
 
 .ed-photo-tools { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; }
 .ed-photo-tools .ed-btn { width: 160px; flex-shrink: 0; }
-.ed-select-row { padding-bottom: 14px; }
+.ed-select-row { padding-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ed-select-row label { display: flex; flex-direction: column; gap: 6px; }
 .ed-select-row span { color: var(--ed-muted); font-size: 10px; letter-spacing: .1em; }
 .ed-select-row select { background: #24262B; border: 1px solid var(--ed-line); color: var(--ed-text); padding: 9px 10px; font-size: 12px; font-family: inherit; outline: none; }
