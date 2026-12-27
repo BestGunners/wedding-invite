@@ -1,0 +1,13 @@
+:root {
+  --paper: #F7F5EF;
+  --paper-deep: #F1EEE5;
+  --ink: #17171A;
+  --muted: #8A867C;
+  --line: #DCD7CB;
+  --accent: #B08D57;
+  --serif: "Cormorant Garamond", "EB Garamond", "Baskerville", "Georgia", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  --pad: clamp(24px, 6vw, 88px);
+  --gap: clamp(76px, 12vw, 168px);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>请柬编辑台 · Wedding invitation editor</title>
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<header class="ed-head">
+  <div>
+    <span class="ed-mark">No. 01 / Editor</span>
+    <h1>请柬编辑台</h1>
+    <p class="ed-sub">改文字 · 传照片 · 调主题 · 排模块 —— 右侧实时预览，导出后覆盖项目文件即可发布。</p>
+  </div>
+  <div class="ed-head-actions">
+    <button class="ed-btn ghost" id="btn-cover">生成分享封面</button>
+    <button class="ed-btn primary" id="btn-export">导出素材包 .zip</button>
+  </div>
+</header>
+
+<div class="ed-layout">
+  <aside class="ed-panel">
+
+    <details open><summary>01 &nbsp; 新人与文案 <span>Text</span></summary>
+      <div class="ed-grid">
+        <label><span>新郎姓名</span><input class="f" data-path="couple.groom"></label>
+        <label><span>新娘姓名</span><input class="f" data-path="couple.bride"></label>
+        <label><span>新郎英文</span><input class="f" data-path="couple.groomEn"></label>
+        <label><span>新娘英文</span><input class="f" data-path="couple.brideEn"></label>
+        <label><span>主标题</span><input class="f" data-path="copy.title"></label>
+        <label><span>英文主标题</span><input class="f" data-path="copy.titleEn"></label>
+        <label><span>邀请辞</span><input class="f" data-path="copy.invite"></label>
+        <label><span>英文邀请辞</span><input class="f" data-path="copy.inviteEn"></label>
+        <label class="wide"><span>寄语</span><textarea class="f" rows="3" data-path="copy.message"></textarea></label>
+        <label class="wide"><span>英文寄语</span><textarea class="f" rows="2" data-path="copy.messageEn"></textarea></label>
+        <label><span>落款用语</span><input class="f" data-path="copy.closing"></label>
+        <label><span>落款署名</span><input class="f" data-path="copy.signoff"></label>
+        <label><span>英文署名</span><input class="f" data-path="copy.signoffEn"></label>
+        <label><span>眉标英文</span><input class="f" data-path="copy.eyebrow"></label>
+      </div>
+    </details>
+
+    <details open><summary>02 &nbsp; 婚期与地点 <span>Date &amp; venue</span></summary>
+      <div class="ed-grid">
+        <label><span>公历日期</span><input class="f" data-path="wedding.date"></label>
+        <label><span>英文日期</span><input class="f" data-path="wedding.dateEn"></label>
+        <label><span>星期</span><input class="f" data-path="wedding.week"></label>
+        <label><span>英文星期</span><input class="f" data-path="wedding.weekEn"></label>
+        <label><span>农历</span><input class="f" data-path="wedding.lunar"></label>
+        <label><span>时间</span><input class="f" data-path="wedding.time"></label>
+        <label class="wide"><span>地点（中文）</span><input class="f" data-path="wedding.venue"></label>
+        <label class="wide"><span>地点（英文）</span><input class="f" data-path="wedding.venueEn"></label>
+        <label class="wide"><span>地图链接（留空则按地点自动生成高德搜索）</span><input class="f" data-path="wedding.mapUrl" placeholder="https://uri.amap.com/..."></label>
+      </div>
+    </details>
+
+    <details open><summary>03 &nbsp; 照片 <span>Photographs</span></summary>
+      <div class="ed-photo-tools">
+        <label class="ed-btn file">批量上传照片<input type="file" id="file-photos" accept="image/*" multiple hidden></label>
+        <span class="ed-hint" id="photo-stat">0 张 · 自动压缩为 WebP，最长边 1600px</span>
+      </div>
+      <div class="ed-select-row">
+        <label><span>主照（封面）</span><select id="cover-select"></select></label>
+      </div>
+      <div id="photo-list" class="ed-photo-list"></div>
+      <p class="ed-note">拖动条目可调整顺序；第一张不一定是主照，主照由上方下拉框指定。未上传的槽位在请柬上显示为细线占位框。</p>
+    </details>
+
+    <details><summary>04 &nbsp; 主题与模块 <span>Theme &amp; sections</span></summary>
+      <div class="ed-grid">
+        <label><span>点缀色</span><span class="ed-color"><input type="color" id="accent-color"><input class="f" data-path="theme.accent" id="accent-text"></span></label>
+        <label><span>字体组合</span><select class="f" data-path="theme.font"><option value="editorial">Editorial 衬线（默认）</option><option value="classic">Classic 经典宋体</option><option value="modern">Modern 现代无衬线</option></select></label>
+        <label class="check"><input type="checkbox" data-bool="theme.motion"><span>滚动渐显动效</span></label>
+        <label class="check"><input type="checkbox" data-bool="theme.grain"><span>纸张颗粒纹理</span></label>
+      </div>
+      <p class="ed-note">模块顺序即页面顺序，勾选控制显示：</p>
+      <div id="section-list" class="ed-section-list"></div>
+    </details>
+
+    <details><summary>05 &nbsp; 日历与音乐 <span>Calendar &amp; music</span></summary>
+      <div class="ed-grid">
+        <label class="check"><input type="checkbox" data-bool="wedding.calendar.enabled"><span>显示「添加到日历」</span></label>
+        <label><span>提前提醒（分钟）</span><input class="f" type="number" data-num="wedding.calendar.reminderMinutes"></label>
+        <label><span>开始 DTSTART</span><input class="f" data-path="wedding.calendar.start" placeholder="20270209T115800"></label>
+        <label><span>结束 DTEND</span><input class="f" data-path="wedding.calendar.end" placeholder="20270209T143000"></label>
+        <label class="wide"><span>日历事件标题</span><input class="f" data-path="wedding.calendar.title"></label>
+        <label class="wide"><span>日历事件地点</span><input class="f" data-path="wedding.calendar.location"></label>
+        <label class="wide"><span>日历备注</span><input class="f" data-path="wedding.calendar.description"></label>
+      </div>
+      <div class="ed-grid ed-music">
+        <label class="check"><input type="checkbox" data-bool="music.enabled"><span>启用背景音乐（首次点击后播放）</span></label>
+        <label><span>曲目名称</span><input class="f" data-path="music.title"></label>
+        <label class="ed-btn file">上传音频文件<input type="file" id="file-music" accept="audio/*" hidden></label>
+        <span class="ed-hint" id="music-stat"></span>
+      </div>
+      <p class="ed-note">推荐纯钢琴 / 弦乐、无人声的曲目：Pachelbel《Canon in D》钢琴版、《A Thousand Years》器乐版、Mendelssohn《婚礼进行曲》弦乐改编。请使用已获授权或免版税音频，本工具不内置音乐文件。</p>
+    </details>
+
+    <details><summary>06 &nbsp; 部署与分享 <span>Deploy</span></summary>
+      <div class="ed-grid">
+        <label class="wide"><span>站点地址（GitHub Pages）</span><input class="f" data-path="site.baseUrl" placeholder="https://USERNAME.github.io/wedding-invite/"></label>
+        <label class="wide"><span>分享标题</span><input class="f" data-path="site.title"></label>
+        <label class="wide"><span>分享描述</span><input class="f" data-path="site.description"></label>
+      </div>
+      <p class="ed-note">微信分享卡片依赖静态 &lt;head&gt; 标签，导出包里的 index.html 会自动替换好。若直接手动改文件，复制下面这段替换 index.html 的对应行：</p>
+      <pre class="ed-code" id="meta-code"></pre>
+      <button class="ed-btn ghost" id="btn-copy-meta">复制 meta 片段</button>
+    </details>
+
+  </aside>
+
+  <section class="ed-preview">
+    <div class="ed-preview-bar">
+      <span class="ed-mark">Live preview</span>
+      <div class="ed-preview-actions">
+        <button class="ed-btn tiny active" data-width="390">手机</button>
+        <button class="ed-btn tiny" data-width="0">桌面</button>
+        <button class="ed-btn tiny" id="btn-refresh">刷新</button>
+      </div>
+    </div>
+    <div class="ed-stage"><iframe id="frame" src="index.html?preview=1" title="请柬实时预览"></iframe></div>
+  </section>
+</div>
+
+<div class="ed-toast" id="toast" hidden></div>
+<script src="config.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
